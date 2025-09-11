@@ -54,5 +54,25 @@ abstract class BaseController extends Controller
         // Preload any models, libraries, etc, here.
 
         // E.g.: $this->session = service('session');
+
+        // Populating Data
+        $session        = \Config\Services::session();
+        $this->agent    = $this->request->getUserAgent();
+        $this->locale   = service('request')->getLocale();
+        $this->uri      = $this->request->uri;
+
+        // Language check
+		if ($this->locale === 'id') {
+			$lang = 'id';
+		} else {
+			$lang = 'en';
+		}
+
+        // Parsing View Data
+        $this->data = [
+			'ismobile'	    => $this->agent->isMobile(),
+            'lang'          => $lang,
+			'uri'		    => $this->uri,
+		];
     }
 }
