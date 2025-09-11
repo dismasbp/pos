@@ -59,7 +59,7 @@ abstract class BaseController extends Controller
         $session        = \Config\Services::session();
         $this->agent    = $this->request->getUserAgent();
         $this->locale   = service('request')->getLocale();
-        $this->uri      = $this->request->uri;
+        $this->uri      = $this->request->getUri();
 
         // Language check
 		if ($this->locale === 'id') {
